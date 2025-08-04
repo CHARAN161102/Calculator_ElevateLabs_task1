@@ -1,37 +1,58 @@
 import java.util.Scanner;
 
 public class Calculator {
-    public static void main(String[] args){
-        int operator;
-        double n1, n2;
-        System.out.println("1 - Add \n 2 - Subtract \n 3 - Multiply \n 4 - Divide");
-        System.out.print("Choose Operator: ");
-        Scanner scanner = new Scanner(System.in);
-        operator = scanner.nextInt();
+    public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    boolean keepRunning = true;
+
+    while (keepRunning) {
+        System.out.println("\n1 - Add \n2 - Subtract \n3 - Multiply \n4 - Divide \n5 - Exit");
+        System.out.print("Choose Operator (1-5): ");
+        int operator = scanner.nextInt();
+
+        if (operator == 5) {
+            System.out.println("Exiting calculator. Goodbye!");
+            keepRunning = false;
+            continue;
+        }
+
         System.out.print("Enter first number: ");
-        n1 = scanner.nextDouble();
+        double n1 = scanner.nextDouble();
         System.out.print("Enter second number: ");
-        n2 = scanner.nextDouble();
+        double n2 = scanner.nextDouble();
+
         double result = 0;
-        switch (operator){
-            case 1 :
+        boolean validOperation = true;
+
+        switch (operator) {
+            case 1:
                 result = n1 + n2;
                 break;
-            case 2 :
+            case 2:
                 result = n1 - n2;
                 break;
-            case 3 :
+            case 3:
                 result = n1 * n2;
                 break;
-            case 4 :
-                result = n1 / n2;
+            case 4:
+                if (n2 != 0) {
+                    result = n1 / n2;
+                } else {
+                    System.out.println("Error: Cannot divide by zero.");
+                    validOperation = false;
+                }
                 break;
             default:
-                System.out.println("Invalid choice. Please select between 1 and 5.");
-                continue;
+                System.out.println("Invalid choice. Please select 1 to 5.");
+                validOperation = false;
         }
-        System.out.println("Result is : " + result);
-        scanner.close();
+
+        if (validOperation) {
+            System.out.println("Result is: " + result);
+        }
     }
+
+    scanner.close();
+}
 }
 
