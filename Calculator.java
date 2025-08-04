@@ -27,9 +27,11 @@ public class Calculator {
                 result = n1 / n2;
                 break;
             default:
-                System.out.println("Entered operator is not valid");
+                System.out.println("Invalid choice. Please select between 1 and 5.");
+                continue;
         }
         System.out.println("Result is : " + result);
         scanner.close();
     }
 }
+
